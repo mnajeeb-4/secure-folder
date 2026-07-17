@@ -6,7 +6,7 @@ import json
 import time
 import base64
 import tempfile
-import urllib.request 
+import urllib.request  # نئی لائبریری: خودکار ڈاؤن لوڈ کے لیے
 from pathlib import Path
 from datetime import datetime
 from typing import List, Optional, Tuple, Dict, Any
@@ -23,8 +23,9 @@ from sklearn.pipeline import Pipeline
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score
 
-
+# -------------------------------
 # Configuration & Constants
+# -------------------------------
 ENCRYPTED_STORAGE_DIR = Path.home() / ".secure_locker"
 DATASET_DIR = Path.home() / ".face_dataset"
 MODEL_DIR = Path.home() / ".face_model"
@@ -182,14 +183,14 @@ class FaceAuthenticator:
     
     def __init__(self):
         self.recognizer = cv2.face.LBPHFaceRecognizer_create()
-        # 🛡️ 100% Fail-Proof Cascade Loader
+        # 🛡️ 100% Fail-Proof Cascade Loader (خود بخود ڈاؤن لوڈ کرے گا)
         self.face_cascade = self._ensure_cascade()
         self.trained = False
         self.label_map = {}  # int -> name
 
     def _ensure_cascade(self):
         """Load Haar cascade. If missing, auto-download from GitHub."""
-        # 1. OpenCV 
+        # 1. OpenCV لائبریری کا راستہ چیک کریں
         cv2_path = cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
         cascade = cv2.CascadeClassifier(cv2_path)
         if not cascade.empty():
