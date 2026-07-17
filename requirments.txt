@@ -4,3 +4,4 @@ opencv-contrib-python
 scikit-learn
 streamlit
 numpy
+opencv-contrib-python==4.10.0.84
